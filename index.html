@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Twitch OAuth Token</title>
+</head>
+<body>
+  <h1>Your Twitch OAuth Token</h1>
+  <p id="token">Loading...</p>
+  <script>
+    const hash = window.location.hash.substr(1);
+    const params = new URLSearchParams(hash);
+    const token = params.get("access_token");
+    document.getElementById("token").textContent = token ? token : "No token found";
+  </script>
+</body>
+</html>
